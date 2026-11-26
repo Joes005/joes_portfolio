@@ -4,19 +4,79 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('levin_theme');
+          var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Primary Meta Tags -->
-    <title>Levin Joeshwa — Full Stack Developer & AI Builder | Portfolio</title>
-    <meta name="title" content="Levin Joeshwa — Full Stack Developer & AI Builder | Portfolio" />
-    <meta name="description" content="Personal portfolio of Levin Joeshwa, Full Stack Developer focused on building modern web applications, scalable backend systems, and AI-powered solutions." />
-    <meta name="keywords" content="Levin Joeshwa, Full Stack Developer, Software Engineer, React, Node.js, Python, Laravel, MySQL, AI Builder" />
-    <meta name="author" content="Levin Joeshwa" />
+    <title>Levin Joeshwa X — Software Developer &amp; Full Stack Developer | Portfolio</title>
+    <meta name="title" content="Levin Joeshwa X — Software Developer &amp; Full Stack Developer | Portfolio" />
+    <meta name="description" content="Official portfolio of Levin Joeshwa X (Levin Joeshwa) — Software Developer, Full Stack Developer, and AI &amp; Data Science Graduate building scalable web applications and modern digital products." />
+    <meta name="keywords" content="Levin Joeshwa, Levin Joeshwa X, Levin Joeshwa Developer, Levin Joeshwa Software Engineer, Levin Joeshwa Full Stack Developer, Levin Joeshwa Portfolio, Java, JavaScript, Python, React.js, Node.js, Express.js, Laravel, MySQL, MongoDB, PostgreSQL, Spring Boot" />
+    <meta name="author" content="Levin Joeshwa X" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0B0F19" />
+    <link rel="canonical" href="https://levinjoeshwa.com/" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Levin Joeshwa — Full Stack Developer & AI Builder | Portfolio" />
-    <meta property="og:description" content="Personal portfolio of Levin Joeshwa, Full Stack Developer focused on building modern web applications, scalable backend systems, and AI-powered solutions." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://levinjoeshwa.com/" />
+    <meta property="og:site_name" content="Levin Joeshwa X" />
+    <meta property="og:title" content="Levin Joeshwa X — Software Developer &amp; Full Stack Developer | Portfolio" />
+    <meta property="og:description" content="Official portfolio of Levin Joeshwa X (Levin Joeshwa) — Software Developer, Full Stack Developer, and AI &amp; Data Science Graduate." />
+    <meta property="og:image" content="https://levinjoeshwa.com/images/hero-portrait.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Levin Joeshwa X — Software Developer &amp; Full Stack Developer" />
+    <meta name="twitter:description" content="Official portfolio of Levin Joeshwa X — Software Developer specializing in Full Stack Development." />
+    <meta name="twitter:image" content="https://levinjoeshwa.com/images/hero-portrait.webp" />
+
+    <!-- Schema.org ProfilePage & Person Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Levin Joeshwa X",
+          "alternateName": ["Levin Joeshwa"],
+          "url": "https://levinjoeshwa.com",
+          "image": "https://levinjoeshwa.com/images/hero-portrait.webp",
+          "jobTitle": "Software Developer",
+          "description": "Software Developer specializing in Full Stack Development, scalable web applications, and AI & Data Science solutions.",
+          "sameAs": [
+            "https://github.com/Joes005",
+            "https://www.linkedin.com"
+          ],
+          "knowsAbout": [
+            "Java",
+            "JavaScript",
+            "Python",
+            "React.js",
+            "Node.js",
+            "Express.js",
+            "PHP",
+            "Laravel",
+            "MySQL",
+            "MongoDB",
+            "PostgreSQL",
+            "Spring Boot",
+            "Full Stack Development"
+          ]
+        }
+      }
+    </script>
 
     <!-- Google Fonts Preconnect & Exact Pamidor Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

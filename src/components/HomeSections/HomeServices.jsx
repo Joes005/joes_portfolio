@@ -74,14 +74,13 @@ export default function HomeServices() {
   ];
 
   return (
-    <section id="services" className="w-full bg-canvas py-20 lg:py-28 border-b border-rule relative">
+    <section id="services" className="w-full bg-canvas py-14 lg:py-18 border-b border-rule relative">
       <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-rule">
           <div>
-            <div className="flex items-center gap-2 font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span>CORE SERVICES &amp; CAPABILITIES</span>
+            <div className="font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
+              CORE SERVICES &amp; CAPABILITIES
             </div>
             <h2 className="font-funnel text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-ink tracking-tight">
               <HwText text="ENGINEERING SERVICES" flashColor="#D12424" />

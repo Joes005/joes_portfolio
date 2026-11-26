@@ -11,20 +11,19 @@ import HwText from "../Pamidor/HwText";
 export default function FeaturedWork() {
   const [selectedIdx, setSelectedIdx] = useState(0);
 
-  // Take the 4 primary flagship projects
-  const featured = projects.slice(0, 4);
+  // Take the 5 primary flagship projects
+  const featured = projects.slice(0, 5);
   const current = featured[selectedIdx] || featured[0];
 
   return (
-    <section id="projects" className="w-full bg-night text-canvas py-20 lg:py-28 border-b border-white/[0.08] relative">
+    <section id="projects" data-nav-theme="dark" className="w-full bg-night text-white py-14 lg:py-18 border-b border-white/[0.08] relative">
       <div id="work" className="sr-only" />
       <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-white/[0.12]">
           <div>
-            <div className="flex items-center gap-2 font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span>FEATURED WORK &amp; CASE STUDIES</span>
+            <div className="font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
+              FEATURED WORK &amp; CASE STUDIES
             </div>
             <h2 className="font-funnel text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight">
               <HwText text="FLAGSHIP SYSTEMS" baseColor="#FFFFFF" flashColor="#D12424" />
@@ -163,10 +162,9 @@ export default function FeaturedWork() {
                   <div>
                     <div className="flex items-center justify-between pb-4 border-b border-white/[0.1]">
                       <span className="font-space text-xs font-bold uppercase tracking-widest text-neutral-400">
-                        PRODUCTION TELEMETRY
+                        PROJECT METRICS
                       </span>
-                      <span className="flex items-center gap-1.5 font-space text-[11px] text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="font-space text-[11px] text-emerald-400">
                         AUDITED
                       </span>
                     </div>

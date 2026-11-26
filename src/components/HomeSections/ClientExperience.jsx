@@ -70,14 +70,13 @@ export default function ClientExperience() {
   ];
 
   return (
-    <section id="experience" className="w-full bg-night text-canvas py-20 lg:py-28 border-b border-white/[0.08] relative">
+    <section id="experience" data-nav-theme="dark" className="w-full bg-night text-white py-14 lg:py-18 border-b border-white/[0.08] relative">
       <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-white/[0.12]">
           <div>
-            <div className="flex items-center gap-2 font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span>CAREER &amp; CLIENT ENGAGEMENTS</span>
+            <div className="font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
+              CAREER &amp; CLIENT ENGAGEMENTS
             </div>
             <h2 className="font-funnel text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight">
               <HwText text="PROVEN CLIENT" baseColor="#FFFFFF" flashColor="#D12424" />

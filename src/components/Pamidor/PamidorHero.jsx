@@ -2,22 +2,18 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { 
-  ArrowRight, ArrowUpRight, FileText, Mail 
+  ArrowRight, ArrowUpRight, Download, Mail 
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../Common/SocialIcons";
 import HwText from "./HwText";
+import { usePreloader } from "../../context/PreloaderContext";
 
 export default function PamidorHero() {
   const shouldReduceMotion = useReducedMotion();
+  const { heroReady } = usePreloader();
 
-  // Subtle, restrained entrance animation helper with reduced-motion support
-  const fadeUp = (delay, yOffset = 14, duration = 0.55) => ({
-    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset },
-    animate: { opacity: 1, y: 0 },
-    transition: shouldReduceMotion
-      ? { duration: 0 }
-      : { duration, ease: [0.25, 0.1, 0.25, 1], delay },
-  });
+  // Consistent high-end motion easing curve (silky smooth deceleration)
+  const easeCubic = [0.22, 1, 0.36, 1];
 
   const coreExpertise = [
     "Full-Stack Development",
@@ -26,16 +22,21 @@ export default function PamidorHero() {
   ];
 
   const technologies = [
-    "React",
-    "Laravel",
-    "Node.js",
+    "Java",
+    "JavaScript",
     "Python",
-    "FastAPI",
-    "MySQL"
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "PHP & Laravel",
+    "MySQL",
+    "MongoDB",
+    "PostgreSQL",
+    "Spring Boot"
   ];
 
   const marqueeItems = [
-    "LEVIN JOESHWA — FULL STACK DEVELOPER",
+    "LEVIN JOESHWA X — SOFTWARE DEVELOPER",
     "MODERN WEB APPLICATIONS",
     "SCALABLE BACKEND SYSTEMS",
     "AI-POWERED BUSINESS SOLUTIONS",
@@ -56,120 +57,154 @@ export default function PamidorHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-8 xl:gap-12 items-center">
           {/* Left Column: Text content & Action controls */}
           <div className="lg:col-span-7 z-20 flex flex-col justify-center space-y-5 sm:space-y-6">
-            {/* 1. Eyebrow Label with subtle entrance animation */}
-            <motion.div
-              {...fadeUp(0.08, 10, 0.5)}
-              className="flex items-center gap-2.5 font-space text-xs font-bold tracking-widest uppercase text-accent"
-            >
-              <span className="w-2 h-2 rounded-full bg-accent animate-ping shrink-0" />
-              <span>FULL-STACK DEVELOPMENT · BACKEND ENGINEERING · AI SOLUTIONS</span>
-            </motion.div>
-
-            {/* 2. Giant Name Headline with smooth animation */}
-            <motion.div {...fadeUp(0.18, 16, 0.6)} className="select-none">
+            {/* Element 2 — My Name (revealed line by line, unclipped) */}
+            <div className="select-none">
               <h1 className="font-funnel font-black text-ink tracking-tight text-[3.2rem] xs:text-[3.8rem] sm:text-[4.6rem] md:text-[5.2rem] lg:text-[5.6rem] xl:text-[6.4rem] leading-[0.88]">
-                <span className="block text-ink">
-                  <HwText text="Levin" flashColor="#D12424" />
-                </span>
-                <span className="block mt-1 sm:mt-1.5 text-ink">
-                  <HwText text="Joeshwa" flashColor="#D12424" />
-                </span>
+                {/* Line 1: Levin */}
+                <div className="overflow-visible pb-1 sm:pb-1.5">
+                  <motion.span
+                    className="block text-ink"
+                    initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                    animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.55, ease: easeCubic, delay: 0.14 }}
+                  >
+                    <HwText text="Levin" flashColor="#D12424" />
+                  </motion.span>
+                </div>
+                {/* Line 2: Joeshwa X */}
+                <div className="overflow-visible pt-1 sm:pt-1.5 pb-2">
+                  <motion.span
+                    className="block text-ink"
+                    initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                    animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.55, ease: easeCubic, delay: 0.25 }}
+                  >
+                    <HwText text="Joeshwa X" flashColor="#D12424" />
+                  </motion.span>
+                </div>
               </h1>
-            </motion.div>
+            </div>
 
-            {/* 3. Subheading & Description revealed after the heading */}
-            <motion.div
-              {...fadeUp(0.32, 14, 0.55)}
-              className="space-y-2.5 sm:space-y-3 text-ink max-w-xl"
-            >
-              <h2 className="font-funnel text-xl sm:text-2xl font-bold text-ink leading-tight">
-                I Build Digital Products That Solve Real Problems.
-              </h2>
-              <p className="font-serif italic text-neutral-700 dark:text-neutral-300 text-sm sm:text-base font-light leading-relaxed">
-                I design and develop modern web applications, reliable backend systems, and AI-powered solutions that help businesses turn complex requirements into practical digital products.
-              </p>
-            </motion.div>
+            {/* Element 3 & 4 — Hero Headline & Description */}
+            <div className="space-y-2.5 sm:space-y-3 text-ink max-w-xl">
+              {/* Element 3 — Headline */}
+              <motion.h2
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, ease: easeCubic, delay: 0.36 }}
+                className="font-funnel text-lg sm:text-xl font-bold text-ink leading-tight"
+              >
+                Full Stack Developer | Software Engineer
+              </motion.h2>
 
-            {/* Technology & Expertise Badges */}
-            <motion.div {...fadeUp(0.44, 12, 0.5)} className="space-y-2.5 pt-0.5">
+              {/* Element 4 — Description */}
+              <motion.p
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, ease: easeCubic, delay: 0.46 }}
+                className="font-serif italic text-neutral-700 dark:text-neutral-300 text-sm sm:text-base font-light leading-relaxed"
+              >
+                "Building scalable applications and transforming ideas into real-world digital products."
+              </motion.p>
+            </div>
+
+            {/* Element 5 — Skill Badges with Subtle Stagger */}
+            <div className="space-y-2.5 pt-0.5">
               {/* Group 1 — Core Expertise */}
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
-                {coreExpertise.map((item) => (
-                  <span
+                {coreExpertise.map((item, idx) => (
+                  <motion.span
                     key={item}
+                    initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                    animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                    transition={shouldReduceMotion ? { duration: 0 } : {
+                      duration: 0.38,
+                      ease: easeCubic,
+                      delay: 0.56 + idx * 0.04
+                    }}
                     className="inline-flex items-center px-3.5 py-1.5 rounded-[6px] text-xs sm:text-[13px] font-medium text-ink border border-rule bg-black/[0.02] dark:bg-white/[0.04] hover:border-accent hover:text-accent transition-colors cursor-default"
                   >
                     <HwText text={item} flashColor="#D12424" />
-                  </span>
+                  </motion.span>
                 ))}
               </div>
 
               {/* Group 2 — Technologies */}
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
-                {technologies.map((item) => (
-                  <span
+                {technologies.map((item, idx) => (
+                  <motion.span
                     key={item}
+                    initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                    animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                    transition={shouldReduceMotion ? { duration: 0 } : {
+                      duration: 0.38,
+                      ease: easeCubic,
+                      delay: 0.56 + (coreExpertise.length + idx) * 0.035
+                    }}
                     className="inline-flex items-center px-3.5 py-1.5 rounded-[6px] text-xs sm:text-[13px] font-medium text-ink border border-rule bg-black/[0.02] dark:bg-white/[0.04] hover:border-accent hover:text-accent transition-colors cursor-default"
                   >
                     <HwText text={item} flashColor="#D12424" />
-                  </span>
+                  </motion.span>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            {/* 4. Action Buttons with subtle fade and upward movement */}
+            {/* Element 6 — CTA Buttons with Sequential Reveal */}
+            <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3.5 font-space text-xs font-bold uppercase tracking-wider">
+              {/* Button 1: Primary CTA — Explore My Work */}
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: easeCubic, delay: 0.72 }}
+              >
+                <Link
+                  to="/projects"
+                  className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-all duration-200 shadow-md font-space text-xs font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 shrink-0"
+                  aria-label="Explore My Work - Projects Page"
+                >
+                  <HwText text="Explore My Work" baseColor="currentColor" flashColor="#FFFFFF" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
+
+              {/* Button 2: Download Resume */}
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: easeCubic, delay: 0.80 }}
+              >
+                <Link
+                  to="/resume"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-black/[0.04] dark:bg-white/[0.05] border border-rule text-ink hover:border-accent hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 shrink-0"
+                  aria-label="Download Resume"
+                >
+                  <Download className="w-3.5 h-3.5 text-accent" />
+                  <span>Download Resume</span>
+                </Link>
+              </motion.div>
+
+              {/* Button 3: Secondary CTA — Let's Connect */}
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: easeCubic, delay: 0.88 }}
+              >
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule text-ink hover:border-accent hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 shrink-0"
+                  aria-label="Let's Connect - Contact Page"
+                >
+                  <span>Let's Connect</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Element 7 — Social Links */}
             <motion.div
-              {...fadeUp(0.54, 14, 0.55)}
-              className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3.5 font-space text-xs font-bold uppercase tracking-wider"
-            >
-              {/* Primary CTA — Explore My Work (Scrolls to Projects section) */}
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const target = document.getElementById("projects") || document.getElementById("work");
-                  if (target) {
-                    target.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-all duration-200 shadow-md font-space text-xs font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 shrink-0"
-                aria-label="Explore My Work - Scroll to Projects Section"
-              >
-                <HwText text="Explore My Work" baseColor="currentColor" flashColor="#FFFFFF" />
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-
-              {/* Secondary CTA — Let's Work Together (Scrolls to Contact section) */}
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const contactSection = document.getElementById("contact");
-                  if (contactSection) {
-                    contactSection.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule text-ink hover:border-accent hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 shrink-0"
-                aria-label="Let's Work Together - Scroll to Contact Section"
-              >
-                <span>Let's Work Together</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-
-              {/* Resume Button */}
-              <Link
-                to="/resume"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-black/[0.04] dark:bg-white/[0.05] border border-rule text-ink hover:border-accent hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95 shrink-0"
-                aria-label="View Resume & Credentials"
-              >
-                <FileText className="w-3.5 h-3.5 text-accent" />
-                <span>RESUME</span>
-              </Link>
-            </motion.div>
-
-            {/* Social Proof & Direct Channels */}
-            <motion.div
-              {...fadeUp(0.64, 10, 0.5)}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: easeCubic, delay: 0.94 }}
               className="pt-0.5 flex flex-wrap items-center gap-x-6 gap-y-2 font-space text-xs text-neutral-600 dark:text-neutral-400 uppercase tracking-widest"
             >
               <a
@@ -203,37 +238,35 @@ export default function PamidorHero() {
             </motion.div>
           </div>
 
-          {/* 5. Right Column: Hero Silhouette Portrait with restrained entrance animation */}
+          {/* Element 8 — Profile Image (Right Column) */}
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end w-full">
             <motion.div
-              {...fadeUp(0.24, 16, 0.65)}
+              initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+              animate={heroReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.7, ease: easeCubic, delay: 0.2 }}
               className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] xl:max-w-[480px] aspect-[4/5] overflow-hidden rounded-2xl select-none border border-rule/60 bg-black/[0.02] dark:bg-white/[0.02]"
             >
               {/* Silhouette Hero Portrait Photo */}
               <img
                 src="/images/hero-portrait.webp"
-                alt="Levin Joeshwa - Full Stack Developer"
+                alt="Levin Joeshwa X - Software Developer and Full Stack Developer"
                 width={1232}
                 height={1415}
                 className="w-full h-full object-cover object-top block"
                 loading="eager"
               />
-
-              {/* Status Badge floating on image */}
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4 p-3 sm:p-3.5 rounded-xl bg-canvas/92 dark:bg-[#0A0A0A]/92 backdrop-blur-md border border-rule flex items-center justify-between font-space text-xs select-none shadow-sm">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <span className="font-bold text-ink whitespace-nowrap">OPEN FOR OPPORTUNITIES</span>
-                </div>
-                <span className="text-neutral-500 text-[11px] whitespace-nowrap ml-2">TAMIL NADU, INDIA</span>
-              </div>
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Smooth Horizontal Running Marquee Ticker */}
-      <div className="w-full overflow-hidden border-t border-rule bg-black/[0.02] dark:bg-white/[0.02] py-3.5 select-none">
+      {/* Element 9 — Smooth Horizontal Running Marquee Ticker */}
+      <motion.div
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={heroReady ? { opacity: 1 } : { opacity: 0 }}
+        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: easeCubic, delay: 0.85 }}
+        className="w-full overflow-hidden border-t border-rule bg-black/[0.02] dark:bg-white/[0.02] py-3.5 select-none"
+      >
         <div className="flex whitespace-nowrap animate-marquee">
           {marqueeItems.concat(marqueeItems).map((item, idx) => (
             <div
@@ -245,7 +278,7 @@ export default function PamidorHero() {
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

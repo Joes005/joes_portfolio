@@ -3,22 +3,25 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Lenis from "lenis";
 
 import { ThemeProvider } from "./context/ThemeContext";
+import { PreloaderProvider, usePreloader } from "./context/PreloaderContext";
+import SignaturePreloader from "./components/Preloader/SignaturePreloader";
 import PamidorHeader from "./components/Pamidor/PamidorHeader";
 import PamidorFooter from "./components/Pamidor/PamidorFooter";
 import PamidorCursor from "./components/Pamidor/PamidorCursor";
 import ScrollToTop from "./components/Common/ScrollToTop";
 
 // 8 Dedicated Multipage Routes in exact order
-import Home from "./pages/Home/Home";
-import AboutPage from "./pages/About/AboutPage";
-import SkillsPage from "./pages/Skills/SkillsPage";
-import ProjectsPage from "./pages/Projects/ProjectsPage";
-import ProjectDetails from "./pages/ProjectDetails/ProjectDetails";
-import ExperiencePage from "./pages/Experience/ExperiencePage";
-import ServicesPage from "./pages/Services/ServicesPage";
-import ResumePage from "./pages/Resume/ResumePage";
-import ContactPage from "./pages/Contact/ContactPage";
-import NotFound from "./pages/NotFound/NotFound";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Skills from "./pages/Skills";
+import Projects from "./pages/Projects";
+import ProjectDetails from "./pages/ProjectDetails";
+import Experience from "./pages/Experience";
+import Services from "./pages/Services";
+import Blog from "./pages/Blog";
+import Resume from "./pages/Resume";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
 function SmoothScroll() {
   useEffect(() => {
@@ -49,56 +52,73 @@ function SmoothScroll() {
   return null;
 }
 
+function AppContent() {
+  const { showPreloader, onExitStart, onComplete } = usePreloader();
+
+  return (
+    <div className="min-h-screen bg-canvas text-ink relative flex flex-col justify-between transition-colors duration-300">
+      <SmoothScroll />
+      <ScrollToTop />
+      <PamidorCursor />
+
+      {/* Signature Preloader - Only renders on initial page load / refresh */}
+      {showPreloader && (
+        <SignaturePreloader onExitStart={onExitStart} onComplete={onComplete} />
+      )}
+
+      {/* Header Navigation with 8 Pages in Order */}
+      <PamidorHeader />
+
+      {/* Main Content Area */}
+      <div className="flex-grow">
+        <Routes>
+          {/* 1. Home */}
+          <Route path="/" element={<Home />} />
+
+          {/* 2. About Me */}
+          <Route path="/about" element={<About />} />
+
+          {/* 3. Skills & Technologies */}
+          <Route path="/skills" element={<Skills />} />
+
+          {/* 4. Projects & Project Details */}
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetails />} />
+
+          {/* 5. Experience & Education */}
+          <Route path="/experience" element={<Experience />} />
+
+          {/* 6. Services */}
+          <Route path="/services" element={<Services />} />
+
+          {/* 7. Blog */}
+          <Route path="/blog" element={<Blog />} />
+
+          {/* 8. Contact */}
+          <Route path="/contact" element={<Contact />} />
+
+          {/* Utility route for Download Resume button */}
+          <Route path="/resume" element={<Resume />} />
+
+          {/* 404 Route */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+
+      {/* Studio Footer with 8 Pages Directory */}
+      <PamidorFooter />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <ThemeProvider>
-      <Router>
-        <div className="min-h-screen bg-canvas text-ink relative flex flex-col justify-between transition-colors duration-300">
-          <SmoothScroll />
-          <ScrollToTop />
-          <PamidorCursor />
-
-          {/* Header Navigation with 8 Pages in Order */}
-          <PamidorHeader />
-
-          {/* Main Content Area */}
-          <div className="flex-grow">
-            <Routes>
-              {/* 1. 🏠 Home — Landing Page */}
-              <Route path="/" element={<Home />} />
-
-              {/* 2. 👨💻 About Me */}
-              <Route path="/about" element={<AboutPage />} />
-
-              {/* 3. 🛠️ Skills & Technologies */}
-              <Route path="/skills" element={<SkillsPage />} />
-
-              {/* 4. 🚀 Projects & Project Details */}
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/work" element={<ProjectsPage />} />
-              <Route path="/projects/:slug" element={<ProjectDetails />} />
-
-              {/* 5. 💼 Experience */}
-              <Route path="/experience" element={<ExperiencePage />} />
-
-              {/* 6. 💡 Services */}
-              <Route path="/services" element={<ServicesPage />} />
-
-              {/* 7. 📄 Resume */}
-              <Route path="/resume" element={<ResumePage />} />
-
-              {/* 8. 📬 Contact */}
-              <Route path="/contact" element={<ContactPage />} />
-
-              {/* 404 Route */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </div>
-
-          {/* Studio Footer with 8 Pages Directory */}
-          <PamidorFooter />
-        </div>
-      </Router>
+      <PreloaderProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </PreloaderProvider>
     </ThemeProvider>
   );
 }

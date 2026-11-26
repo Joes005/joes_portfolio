@@ -5,9 +5,9 @@
 
 export const splashScreen = {
   enabled: true,
-  duration: 1600, // milliseconds
-  text: "< Levin Joeshwa />",
-  subText: "Loading portfolio..."
+  duration: 1550, // milliseconds
+  text: "LJ",
+  subText: ""
 };
 
 export const illustration = {
@@ -181,113 +181,95 @@ export const workExperiences = {
 
 export const bigProjects = {
   title: "Featured Projects",
-  subtitle: "PROVEN PRODUCTION PLATFORMS, BUSINESS SYSTEMS & MACHINE LEARNING SOLUTIONS",
+  subtitle: "PROVEN PRODUCTION PLATFORMS, BUSINESS SYSTEMS & FINANCIAL ARCHITECTURES",
   projects: [
     {
       id: "loan-management-system",
       projectName: "Loan Management System",
-      brandName: "FINVELS",
-      tagline: "High-Throughput Loan & Financial Operations Platform",
+      brandName: "FINVELS / ORANGECRED",
+      tagline: "Multi-Branch Credit Processing, Approval Workflows & Repayment Engine",
       projectDesc:
-        "Enterprise financial portal managing loan lifecycles, real-time collection reconciliation, automated EMI amortization schedules, KYC verification pipelines, and multi-tenant audit logs across 12 branch locations.",
-      category: "FinTech & Distributed Systems",
+        "Branch-based microfinance loan platform managing borrower onboarding, KYC document vaults, 4-stage approval workflows, and automated weekly repayment schedules.",
+      category: "FinTech & Credit Operations",
       status: "Completed",
       color: "#F59E0B",
-      tech: ["React 19", "Node.js", "Express", "MySQL 8.0 (InnoDB)", "Redis", "JWT"],
+      tech: ["React 19", "PHP Laravel", "MySQL 8.0 (InnoDB)", "Sanctum Auth", "Tailwind CSS"],
       metrics: [
-        { label: "P99 Latency", value: "< 38ms" },
-        { label: "Integrity", value: "ACID Locks" },
-        { label: "Reconciliation", value: "Automated" }
+        { label: "Approval Pipeline", value: "4-Stage" },
+        { label: "Integrity", value: "DECIMAL(12,2)" },
+        { label: "Schedules", value: "Automated" }
       ],
       footerLink: []
     },
     {
-      id: "catering-job-platform",
-      projectName: "Catering Job Platform",
-      brandName: "CATERFLOW",
-      tagline: "On-Demand Event Staffing & Job Management Marketplace",
+      id: "inventory-management-system",
+      projectName: "Inventory Management System",
+      brandName: "UNIVERSAL INVENTORY SAAS",
+      tagline: "Multi-Tenant Stock Governance, Immutable Movement Ledger & Trade Workflows",
       projectDesc:
-        "End-to-end event staffing platform connecting event caterers, head chefs, and skilled service crew with automated shift scheduling, attendance GPS verification, and real-time payout workflows.",
-      category: "Web Application & Job Management",
-      status: "Completed",
-      color: "#6366F1",
-      tech: ["React 19", "Node.js", "Express", "MySQL 8.0", "Redis", "REST APIs"],
-      metrics: [
-        { label: "Concurrency", value: "Atomic Slots" },
-        { label: "Dispatch", value: "Real-Time" },
-        { label: "Attendance", value: "QR / GPS" }
-      ],
-      footerLink: []
-    },
-    {
-      id: "school-management-system",
-      projectName: "School Management System",
-      brandName: "STUDY PORTAL",
-      tagline: "Role-Based Academic Administration & High-Concurrency Exam Engine",
-      projectDesc:
-        "Comprehensive academic administration portal serving students and educators with multi-role access control, daily attendance tracking, automated student grading, and a queue-buffered examination engine.",
-      category: "EdTech & Institutional Management",
-      status: "Completed",
-      color: "#3B82F6",
-      tech: ["Laravel", "PHP", "MySQL", "React PWA", "REST APIs", "Tailwind CSS"],
-      metrics: [
-        { label: "Exam Ingestion", value: "Queue-Buffered" },
-        { label: "Access Roles", value: "4 Distinct" },
-        { label: "Scorecards", value: "Instant" }
-      ],
-      footerLink: []
-    },
-    {
-      id: "ai-business-copilot",
-      projectName: "AI Business Copilot",
-      brandName: "COPILOT.AI",
-      tagline: "Autonomous Metric Ingestion & Executive Intelligence Copilot",
-      projectDesc:
-        "Autonomous intelligence copilot ingesting order flows, CRM signals, and operational logs to synthesize daily executive briefs, predict churn risks, and automate routine client communications.",
-      category: "AI SaaS & Workflow Automation",
-      status: "Completed",
-      color: "#EC4899",
-      tech: ["Python FastAPI", "React 19", "OpenAI API", "Redis Queues", "MySQL"],
-      metrics: [
-        { label: "Pipeline", value: "FastAPI + Redis" },
-        { label: "Guardrails", value: "Pydantic v2" },
-        { label: "Inference", value: "Async Queue" }
-      ],
-      footerLink: []
-    },
-    {
-      id: "universal-inventory-management-system",
-      projectName: "Universal Inventory Management System",
-      brandName: "STOCKSYNC",
-      tagline: "Multi-Warehouse Stock Governance, Barcode Tracking & Sales Workflows",
-      projectDesc:
-        "Enterprise stock governance and point-of-sale platform providing multi-warehouse inventory tracking, automated reorder thresholds, barcode scanning, purchase order workflows, and real-time sales profit analytics.",
-      category: "Business Applications & ERP",
+        "Universal inventory platform with database-level tenant isolation, single-write-path movement ledger, multi-warehouse transfers, and decoupled trade pipelines.",
+      category: "ERP & Supply Chain Governance",
       status: "In Progress",
       color: "#10B981",
-      tech: ["React 19", "Node.js", "Express", "MySQL 8.0", "Redis", "Tailwind CSS"],
+      tech: ["React 19", "TypeScript", "Laravel 13", "PostgreSQL 16", "TanStack Query"],
       metrics: [
-        { label: "Architecture", value: "Double-Entry" },
-        { label: "Transfers", value: "Multi-Warehouse" },
-        { label: "Status", value: "In Progress" }
+        { label: "Tenancy", value: "Composite TFKs" },
+        { label: "Movement Ledger", value: "Single Path" },
+        { label: "Primary Keys", value: "UUIDv7" }
       ],
       footerLink: []
     },
     {
-      id: "heart-attack-risk-prediction-system",
-      projectName: "Heart Attack Risk Prediction System",
-      brandName: "CARDIO-PREDICT",
-      tagline: "Clinical Parameter Machine Learning & Risk Stratification Engine",
+      id: "school-erp",
+      projectName: "School ERP",
+      brandName: "ACADEMIX / STUDY PORTAL",
+      tagline: "Role-Governed Academic Operations, Fee Accounting & Student Lifecycle Platform",
       projectDesc:
-        "Predictive clinical analysis application leveraging supervised Machine Learning models to assess patient cardiovascular parameters, evaluate coronary risk probabilities, and generate visual risk factor breakdowns for preventative care.",
-      category: "Machine Learning & Healthcare AI",
+        "Comprehensive institutional ERP organizing student admissions, attendance, examination grading, class fee invoicing, and staff payroll across 6 distinct user roles.",
+      category: "EdTech & Institutional Operations",
       status: "Completed",
-      color: "#EF4444",
-      tech: ["Python", "NumPy", "Pandas", "Matplotlib", "Scikit-Learn", "FastAPI"],
+      color: "#3B82F6",
+      tech: ["React", "TypeScript", "Laravel REST", "MySQL 8.0 (InnoDB)", "Sanctum"],
       metrics: [
-        { label: "Model Accuracy", value: "88.6%" },
-        { label: "Prediction Latency", value: "< 60ms" },
-        { label: "Parameters", value: "14 Factors" }
+        { label: "Architecture", value: "36 Models" },
+        { label: "Access Roles", value: "6 Personas" },
+        { label: "History", value: "Year-Isolated" }
+      ],
+      footerLink: []
+    },
+    {
+      id: "tally-tax",
+      projectName: "Tally Tax",
+      brandName: "TALLY TAX",
+      tagline: "Double-Entry Accounting Engine, GST/TDS Filing & CA Audit Platform",
+      projectDesc:
+        "Modular accounting hub implementing double-entry balancing invariants, automated invoice posting, GSTR-1/3B filing, GSTR-2B reconciliation, and 315 verified automated tests.",
+      category: "FinTech & Statutory Tax Compliance",
+      status: "Completed",
+      color: "#8B5CF6",
+      tech: ["Python 3.12", "FastAPI", "PostgreSQL 16", "SQLAlchemy 2.0", "Pytest"],
+      metrics: [
+        { label: "Test Suite", value: "315 / 315 Passed" },
+        { label: "Invariants", value: "Debits == Credits" },
+        { label: "Reconciliation", value: "GSTR-2B Ingest" }
+      ],
+      footerLink: []
+    },
+    {
+      id: "catering-service-platform",
+      projectName: "Catering Service Platform",
+      brandName: "PLATED / CATERFLOW",
+      tagline: "Event Lifecycle State Machine, Dynamic Menu Pricing & Workforce Coordination",
+      projectDesc:
+        "Multi-tenant catering management SaaS coordinating event inquiries, automated menu package pricing, quotation negotiation, staff conflict detection, and invoicing.",
+      category: "Hospitality & Workforce Operations",
+      status: "Completed",
+      color: "#6366F1",
+      tech: ["Python FastAPI", "PostgreSQL", "SQLAlchemy", "React 18", "TanStack Query"],
+      metrics: [
+        { label: "Lifecycle Engine", value: "8-State" },
+        { label: "RBAC Matrix", value: "49 Keys" },
+        { label: "Conflict Checks", value: "Automated" }
       ],
       footerLink: []
     }

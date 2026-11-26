@@ -1,74 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/about</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/about</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/skills</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/skills</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/projects</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/experience</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/experience</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/services</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/services</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/resume</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/blog</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/contact</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/contact</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects/loan-management-system</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/projects/loan-management-system</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects/catering-job-platform</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/projects/inventory-management-system</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects/school-management-system</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/projects/school-erp</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects/ai-business-copilot</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/projects/tally-tax</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects/universal-inventory-management-system</loc>
-    <lastmod>2026-10-15</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://joes005.github.io/joes_portfolio/projects/heart-attack-risk-prediction-system</loc>
-    <lastmod>2026-10-15</lastmod>
+    <loc>https://levinjoeshwa.com/projects/catering-service-platform</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

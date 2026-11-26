@@ -139,12 +139,11 @@ export default function HomeTechStack() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-rule">
           <div>
-            <div className="flex items-center gap-2 font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span>TECHNICAL RADAR &amp; PROFICIENCY</span>
+            <div className="font-space text-xs font-bold tracking-widest uppercase text-accent mb-3">
+              TECHNICAL PROFICIENCY
             </div>
             <h2 className="font-funnel text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-ink tracking-tight">
-              <HwText text="BATTLE-TESTED STACK" flashColor="#D12424" />
+              <HwText text="ENGINEERING STACK" flashColor="#D12424" />
               <br />
               <span className="text-neutral-500 dark:text-neutral-400">
                 <HwText text="BUILT FOR PRODUCTION." flashColor="#D12424" />

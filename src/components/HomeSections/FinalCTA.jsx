@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
-  ArrowUpRight, Copy, Check, MessageSquare, 
-  Calendar, ShieldCheck, Clock, Mail 
+  ArrowUpRight, Copy, Check, 
+  ShieldCheck, Clock, Globe 
 } from "lucide-react";
 import HwText from "../Pamidor/HwText";
 import AnimatedDoor from "../Pamidor/AnimatedDoor";
@@ -18,18 +18,12 @@ export default function FinalCTA() {
   };
 
   return (
-    <section id="contact" className="w-full bg-night text-canvas py-24 lg:py-36 border-b border-white/[0.08] relative overflow-hidden">
+    <section id="contact" data-nav-theme="dark" className="w-full bg-night text-white py-14 lg:py-20 border-b border-white/[0.08] relative overflow-hidden">
       {/* Soft Glow Ambient */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="max-w-4xl mx-auto text-center space-y-8">
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] font-space text-xs font-bold tracking-widest uppercase text-accent">
-            <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-            <span>FINAL CALL TO ACTION · OPEN FOR PRODUCTION</span>
-          </div>
-
           {/* Monumental Headline with kinetic wave */}
           <div className="select-none">
             <h2 className="font-funnel font-black text-4xl sm:text-6xl lg:text-7xl leading-[0.92] text-white tracking-tight uppercase">
@@ -95,7 +89,7 @@ export default function FinalCTA() {
             </div>
 
             <div className="flex items-center justify-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+              <Globe className="w-4 h-4 text-accent" />
               <span>WORKING GLOBALLY / ALL TIMEZONES</span>
             </div>
           </div>

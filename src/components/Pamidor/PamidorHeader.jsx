@@ -1,29 +1,65 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "../../context/ThemeContext";
+import { usePreloader } from "../../context/PreloaderContext";
 import { Sun, Moon, ArrowUpRight } from "lucide-react";
 
 export default function PamidorHeader() {
   const { isDark, toggleTheme } = useTheme();
+  const { heroReady } = usePreloader();
+  const shouldReduceMotion = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isOverDark, setIsOverDark] = useState(false);
   const location = useLocation();
 
-  // Scroll detection for header backdrop blur & border
+  // Scroll & background color detection for dynamic header styling
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 25);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const checkThemeAndScroll = () => {
+      const scrolled = window.scrollY > 20;
+      setIsScrolled(scrolled);
 
-  // Exact 5 Navigation Links: About, Skills, Projects, Services, Experience
+      if (isDark) {
+        setIsOverDark(true);
+        return;
+      }
+
+      // Check which section is directly behind the header
+      const darkSections = document.querySelectorAll(
+        '.bg-night, [data-nav-theme="dark"], #studio-footer, #contact, [data-cursor-invert="true"]'
+      );
+
+      let overDark = false;
+      for (const el of darkSections) {
+        const rect = el.getBoundingClientRect();
+        // If the dark section overlaps the header zone (viewport top to ~60px)
+        if (rect.top <= 55 && rect.bottom >= 20) {
+          overDark = true;
+          break;
+        }
+      }
+      setIsOverDark(overDark);
+    };
+
+    checkThemeAndScroll();
+
+    window.addEventListener("scroll", checkThemeAndScroll, { passive: true });
+    window.addEventListener("resize", checkThemeAndScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", checkThemeAndScroll);
+      window.removeEventListener("resize", checkThemeAndScroll);
+    };
+  }, [isDark, location.pathname]);
+
+  // Navigation Links in exact user-specified order (Home via brand, Contact via Let's Talk)
   const navLinks = [
     { label: "About", to: "/about" },
     { label: "Skills", to: "/skills" },
     { label: "Projects", to: "/projects" },
-    { label: "Services", to: "/services" },
     { label: "Experience", to: "/experience" },
+    { label: "Services", to: "/services" },
+    { label: "Blog", to: "/blog" },
   ];
 
   const isCurrentPage = (to) => {
@@ -49,19 +85,26 @@ export default function PamidorHeader() {
   };
 
   return (
-    <header
+    <motion.header
+      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+      animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-canvas/92 dark:bg-[#0A0A0A]/92 backdrop-blur-md py-2.5 sm:py-3.5 border-b border-rule shadow-sm"
-          : "bg-transparent py-3 sm:py-5 lg:py-6"
+          ? isOverDark
+            ? "bg-[#0D0D0B]/90 backdrop-blur-md py-2.5 sm:py-3 border-b border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
+            : "bg-[#F5F2EB]/90 backdrop-blur-md py-2.5 sm:py-3 border-b border-[#DCD8CF]/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+          : "bg-transparent py-3 sm:py-4 lg:py-5"
       }`}
     >
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12 flex items-center justify-between">
-        {/* Left Side — Personal Brand Wordmark */}
+        {/* Left Side — Personal Brand Wordmark with Adaptive Contrast */}
         <Link
           to="/"
           onClick={handleBrandClick}
-          className="group font-sans text-base sm:text-lg md:text-xl font-semibold tracking-tight text-ink hover:text-accent transition-colors duration-200 select-none shrink-0"
+          className={`group font-sans text-base sm:text-lg md:text-xl font-semibold tracking-tight transition-colors duration-200 select-none shrink-0 ${
+            isOverDark ? "text-white hover:text-accent" : "text-[#0A0A0A] hover:text-accent"
+          }`}
           aria-label="Levin Joeshwa - Back to top"
         >
           <span>Levin Joeshwa</span>
@@ -70,7 +113,11 @@ export default function PamidorHeader() {
         {/* Center — Desktop / Tablet Rounded Navigation Container */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-1 lg:gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-rule backdrop-blur-sm shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+          className={`hidden md:flex items-center gap-1 lg:gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-sm transition-colors duration-200 ${
+            isOverDark
+              ? "bg-white/[0.08] border border-white/[0.12] shadow-inner"
+              : "bg-black/[0.04] border border-[#DCD8CF] shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+          }`}
         >
           {navLinks.map((item) => {
             const active = isCurrentPage(item.to);
@@ -81,7 +128,9 @@ export default function PamidorHeader() {
                 className={`px-3 py-1 text-xs lg:text-sm font-sans font-medium transition-colors duration-200 relative rounded-full ${
                   active
                     ? "text-accent font-semibold"
-                    : "text-neutral-700 dark:text-neutral-300 hover:text-accent dark:hover:text-accent"
+                    : isOverDark
+                    ? "text-neutral-300 hover:text-white"
+                    : "text-neutral-700 hover:text-accent"
                 }`}
               >
                 <span>{item.label}</span>
@@ -93,13 +142,16 @@ export default function PamidorHeader() {
           })}
         </nav>
 
-        {/* Right Side — [Let's Talk ↗] & Theme Switcher */}
+        {/* Right Side — [Let's Talk ↗] & Theme Switcher with Adaptive Styling */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* [Let's Talk ↗] Button — Connected to Contact Section */}
+          {/* [Let's Talk ↗] Button */}
           <Link
             to="/contact"
-            onClick={handleContactClick}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-sans font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-all duration-200 shadow-sm group active:scale-95"
+            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-sans font-semibold transition-all duration-200 shadow-sm group active:scale-95 ${
+              isOverDark
+                ? "bg-white text-neutral-900 hover:bg-accent hover:text-white"
+                : "bg-neutral-900 text-white hover:bg-accent"
+            }`}
             aria-label="Contact Levin Joeshwa"
           >
             <span>Let's Talk</span>
@@ -111,22 +163,30 @@ export default function PamidorHeader() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-full border border-rule text-neutral-700 dark:text-neutral-300 hover:border-accent hover:text-accent transition-colors duration-200 active:scale-95"
+            className={`p-2 rounded-full border transition-colors duration-200 active:scale-95 ${
+              isOverDark
+                ? "border-white/20 text-neutral-200 hover:border-accent hover:text-accent"
+                : "border-[#DCD8CF] text-neutral-700 hover:border-accent hover:text-accent"
+            }`}
           >
             {isDark ? (
               <Sun className="w-4 h-4 text-amber-400 rotate-0 transition-transform duration-200 hover:rotate-45" />
             ) : (
-              <Moon className="w-4 h-4 text-neutral-700 hover:text-accent transition-transform duration-200 hover:-rotate-12" />
+              <Moon className={`w-4 h-4 transition-transform duration-200 hover:-rotate-12 ${isOverDark ? "text-neutral-200" : "text-neutral-700"}`} />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Container — Clean, Centered, No Horizontal Overflow */}
-      <div className="md:hidden w-full px-4 pt-2 pb-0.5">
+      {/* Mobile Navigation Container */}
+      <div className="md:hidden w-full px-4 pt-1.5 pb-0.5">
         <nav
           aria-label="Mobile Navigation"
-          className="mx-auto flex items-center justify-between sm:justify-center gap-1 sm:gap-2 max-w-sm px-2.5 py-1 rounded-full bg-black/[0.03] dark:bg-white/[0.04] border border-rule/70 backdrop-blur-sm overflow-x-auto no-scrollbar"
+          className={`mx-auto flex items-center justify-between sm:justify-center gap-1 sm:gap-2 max-w-sm px-2.5 py-1 rounded-full backdrop-blur-sm overflow-x-auto no-scrollbar transition-colors duration-200 ${
+            isOverDark
+              ? "bg-white/[0.08] border border-white/[0.12]"
+              : "bg-black/[0.04] border border-[#DCD8CF]"
+          }`}
         >
           {navLinks.map((item) => {
             const active = isCurrentPage(item.to);
@@ -137,7 +197,9 @@ export default function PamidorHeader() {
                 className={`px-2 py-1 text-[11px] sm:text-xs font-sans whitespace-nowrap rounded-full transition-colors duration-200 ${
                   active
                     ? "text-accent font-semibold"
-                    : "text-neutral-600 dark:text-neutral-400 hover:text-accent"
+                    : isOverDark
+                    ? "text-neutral-300 hover:text-white"
+                    : "text-neutral-600 hover:text-accent"
                 }`}
               >
                 <span>{item.label}</span>
@@ -146,6 +208,6 @@ export default function PamidorHeader() {
           })}
         </nav>
       </div>
-    </header>
+    </motion.header>
   );
 }
